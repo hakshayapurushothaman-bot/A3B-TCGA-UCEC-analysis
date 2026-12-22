@@ -110,7 +110,14 @@ For PFS, documented progression was coded as the event; patients without documen
 - Exploratory interaction testing excluding POLE showed a nominal interaction for PFS (P = 0.0356), but not OS (P = 0.5833).
 - Subtype-specific survival comparisons and adjusted models should be interpreted cautiously because of limited event numbers.
 - No multiplicity correction was applied to the survival subgroup comparisons.
+## Figures
 
+The following figures are provided in this repository:
+
+1. **A3B_by_subtype_boxplot.png** – Distribution of APOBEC3B mRNA expression across the four TCGA-UCEC molecular subtypes.
+2. **A3B_OS_KM_by_subtype.png** – Kaplan–Meier overall survival curves according to APOBEC3B expression groups within each molecular subtype.
+3. **A3B_PFS_KM_by_subtype.png** – Kaplan–Meier progression-free survival curves according to APOBEC3B expression groups within each molecular subtype.
+4. **A3B_vs_TMB_by_subtype.png** – Relationship between APOBEC3B expression and tumour mutational burden across molecular subtypes.
 ## Limitations
 
 All analyses are exploratory. The relatively small number of survival events limits the precision of subgroup estimates. The findings should not be interpreted as establishing APOBEC3B as an independent prognostic or predictive biomarker.
