@@ -1,0 +1,60 @@
+Analysis of Deviance Table
+ Cox model: response is  Surv(OS_time, OS_event)
+ Model 1: ~ A3B_expr + strata(SUBTYPE)
+ Model 2: ~ A3B_expr:SUBTYPE + strata(SUBTYPE)
+   loglik Chisq Df Pr(>|Chi|)
+1 -75.299                    
+2 -74.760 1.078  2     0.5833
+Analysis of Deviance Table
+ Cox model: response is  Surv(PFS_time, PFS_event)
+ Model 1: ~ A3B_expr + strata(SUBTYPE)
+ Model 2: ~ A3B_expr:SUBTYPE + strata(SUBTYPE)
+   loglik  Chisq Df Pr(>|Chi|)  
+1 -112.06                       
+2 -108.72 6.6686  2    0.03564 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Call:
+coxph(formula = Surv(OS_time, OS_event) ~ A3B_expr:SUBTYPE + 
+    strata(SUBTYPE), data = interaction_os_data, ties = "efron")
+
+  n= 125, number of events= 25 
+
+                            coef exp(coef) se(coef)      z Pr(>|z|)
+A3B_expr:SUBTYPEMSI      0.35705   1.42911  0.31333  1.140    0.254
+A3B_expr:SUBTYPECN-low  -0.02126   0.97896  0.24590 -0.086    0.931
+A3B_expr:SUBTYPECN-high  0.08081   1.08416  0.16363  0.494    0.621
+
+                        exp(coef) exp(-coef) lower .95 upper .95
+A3B_expr:SUBTYPEMSI         1.429     0.6997    0.7733     2.641
+A3B_expr:SUBTYPECN-low      0.979     1.0215    0.6046     1.585
+A3B_expr:SUBTYPECN-high     1.084     0.9224    0.7867     1.494
+
+Concordance= 0.55  (se = 0.058 )
+Likelihood ratio test= 2.27  on 3 df,   p=0.5
+Wald test            = 1.55  on 3 df,   p=0.7
+Score (logrank) test = 1.67  on 3 df,   p=0.6
+
+Call:
+coxph(formula = Surv(PFS_time, PFS_event) ~ A3B_expr:SUBTYPE + 
+    strata(SUBTYPE), data = interaction_pfs_data, ties = "efron")
+
+  n= 125, number of events= 34 
+
+                            coef exp(coef) se(coef)      z Pr(>|z|)  
+A3B_expr:SUBTYPEMSI      0.37635   1.45695  0.25225  1.492   0.1357  
+A3B_expr:SUBTYPECN-low  -0.01518   0.98493  0.25971 -0.058   0.9534  
+A3B_expr:SUBTYPECN-high -0.21147   0.80939  0.10806 -1.957   0.0503 .
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+                        exp(coef) exp(-coef) lower .95 upper .95
+A3B_expr:SUBTYPEMSI        1.4570     0.6864    0.8887     2.389
+A3B_expr:SUBTYPECN-low     0.9849     1.0153    0.5920     1.639
+A3B_expr:SUBTYPECN-high    0.8094     1.2355    0.6549     1.000
+
+Concordance= 0.597  (se = 0.052 )
+Likelihood ratio test= 6.73  on 3 df,   p=0.08
+Wald test            = 6.06  on 3 df,   p=0.1
+Score (logrank) test = 6.25  on 3 df,   p=0.1
+
