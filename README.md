@@ -34,30 +34,13 @@ Source: https://xenabrowser.net
 
 ### Sample reconciliation and analysis cohort
 
-The archived Xena dataset contains 201 sample columns: 176 primary tumour samples, 24 normal tissue samples and one recurrent tumour sample.
+The complete UCSC Xena dataset contains 201 samples, comprising 176 primary tumours, 24 normal tissue samples and one recurrent tumour sample. The historical expression workbook contained 189 samples, including 175 primary tumours, 13 normal tissue samples and one recurrent tumour sample. Twelve samples present in the complete Xena dataset were absent from the historical workbook (11 normal samples and one primary tumour, TCGA-AJ-A3BH-01). The reason for these omissions could not be established from the retained export records.
 
-The retained expression workbook contains 189 samples: 175 primary tumour samples, 13 normal tissue samples and one recurrent tumour sample.
+All 175 historical primary-tumour samples were retained in the revised expression input. Their expression values and high/low classifications matched exactly. The additional primary tumour, TCGA-AJ-A3BH-01, had an APOBEC3B expression value of 9.234 and was classified as high expression.
 
-Comparison of sample barcodes confirmed that all 189 workbook samples occur in the archived Xena matrix. Twelve Xena samples were absent from the retained workbook: 11 normal tissue samples and one primary tumour sample. The reason for the absence of these 12 samples could not be established from the retained files.
+Of the 176 primary tumours, 146 matched the cBioPortal clinical dataset, while 30 could not be matched using the retained identifiers. Six matched records lacked molecular subtype annotations. The final cohort comprised 140 patients eligible for expression, molecular-subtype and tumour mutational burden analyses: POLE (n = 14), MSI (n = 36), CN-low (n = 24) and CN-high (n = 66).
 
-The 175 primary tumour expression records were matched to the cBioPortal clinical dataset using sample identifiers. Of these, 145 matched clinical records. Thirty primary tumour expression records could not be matched using the retained identifiers; their reasons for non-matching could not be determined.
-
-Six of the 145 matched records lacked molecular subtype annotation and were excluded from subtype-stratified analyses. The final cohort therefore comprised 139 patients:
-
-- POLE: 14
-- MSI: 35
-- CN-low: 24
-- CN-high: 66
-
-The analysis used one sample per patient.
-
-### Expression-value comparison
-
-The APOBEC3B expression values in the retained workbook were compared with the corresponding values in the archived Xena expression matrix using matching sample barcodes.
-
-All 189 workbook sample identifiers were present in the archived matrix. However, the numerical comparison did not demonstrate exact reproduction of all workbook values from this archived matrix. A total of 175 of 189 values matched after rounding the Xena values to three decimal places, whereas 14 values did not match at this precision. Of these 14 values, nine had absolute differences greater than 0.00051. The maximum absolute difference was 0.0047.
-
-The workbook values are stored as numeric values with three-decimal precision, whereas the archived Xena matrix retains greater numerical precision. These small discrepancies could not be conclusively explained from the retained files. Therefore, the archived Xena matrix is documented as the provenance reference for comparison, but exact numerical derivation of every workbook value from this particular archived matrix is not claimed.
+Overall survival (OS) and progression-free interval (PFI) analyses included 139 patients because one patient lacked the required follow-up time. Zero-time observations were retained. The analysis used one sample per patient.
 
 ### Reproducibility and file integrity
 
