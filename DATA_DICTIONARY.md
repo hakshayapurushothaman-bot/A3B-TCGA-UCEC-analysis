@@ -65,3 +65,4 @@ Definitions below describe the fields as present in the archived workbook. Where
 | protein exp | `PFI.time` | Progression-free interval follow-up time supplied with expression data. | int64 | 189 | 189 |
 | protein exp | `gene expression RNAseq - IlluminaHiSeq: APOBEC3B` | Supplied categorical APOBEC3B high/low classification; this is not the numeric expression value. | object | 189 | 189 |
 | protein exp | `data` | Numeric APOBEC3B mRNA expression value; Xena unit is log2(norm_count + 1). | float64 | 189 | 189 |
+**Endpoint distinction:** The historical `protein exp` worksheet contains the fields `PFI` and `PFI.time`, retained as supplied in the original workbook. The revised survival analysis uses `PFS_MONTHS` and `PFS_STATUS` from the cBioPortal `clinical data` worksheet. These fields are documented separately, and no equivalence between the two endpoint definitions is assumed.
