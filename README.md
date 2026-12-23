@@ -12,7 +12,7 @@ The revised analysis uses the complete available UCSC Xena TCGA-UCEC expression 
 
 Clinical characteristics, molecular subtype annotations, tumour mutational burden (TMB) and survival variables were obtained from the TCGA Uterine Corpus Endometrial Carcinoma PanCancer Atlas study in cBioPortal.
 
-- **Study ID:** `ucec_tcga_pan_atlas_2018`
+- **Study ID:** `ucec_tcga_pan_can_atlas_2018`
 - **Download date:** 15 September 2026
 - **Clinical records:** 500
 - **Source:** https://www.cbioportal.org
