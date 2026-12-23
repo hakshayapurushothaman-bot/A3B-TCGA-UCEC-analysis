@@ -1,0 +1,25 @@
+Database / Source,Query / File,Raw_Rows,Unique_IDs_or_DOIs,Notes
+PubMed (C:\pm_search),P1.csv,524,524 PMIDs,Re-exported archival query log (21 Dec 2026); earlier partial screening log = 495 raw / 385 screened
+PubMed (C:\pm_search),P2.csv,1202,1202 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P3.csv,590,590 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P4.csv,365,365 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P5.csv,24,24 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P6.csv,3,3 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P7.csv,49,49 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P8.csv,4719,4719 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P9.csv,274,274 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P10.csv,1154,1154 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P11.csv,52,52 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed (C:\pm_search),P12.csv,1679,1679 PMIDs,Re-exported archival query log (21 Dec 2026)
+PubMed TOTAL,PubMed_All_Records.csv -> PubMed_Unique_Records.csv,10635,9396 unique PMIDs,"1,239 intra-PubMed duplicate rows removed"
+Scopus (C:\Scopus_Search),export_40575a1f (20 Dec 2026),72,70 with DOI,Archival Scopus CSV export
+Scopus (C:\Scopus_Search),export_6b9cff53 (20 Dec 2026),1038,1010 with DOI,Archival Scopus CSV export
+Scopus (C:\Scopus_Search),export_7d969590 (21 Dec 2026),943,935 with DOI,Archival Scopus CSV export
+Scopus (C:\Scopus_Search),export_9d1fc3df (20 Dec 2026),37,37 with DOI,Archival Scopus CSV export
+Scopus TOTAL,Scopus_Unique_Full_Abstracts_CORRECTED.csv,2090,2044 unique records,"2,007 unique non-empty DOIs; 46 intra-Scopus duplicates removed"
+Cross-Database (PubMed + Scopus),PubMed_Scopus_Combined_Unique.csv,11440 (9396+2044),9710 combined unique,"1,315 cross-database matches recorded in PubMed_Scopus_Cross_Database_Matches.csv"
+Focused A3B Audit (PubMed),A3B_Final_Reconciliation_Audit.xlsx,503,503 assessed,"150 Include, 171 Background, 182 Exclude; 11 repeated-title groups (22 records); 9 preprint-journal pairs"
+Focused A3B Audit (Scopus),A3B_Final_Reconciliation_Audit.xlsx,249,249 assessed,"139 Include, 102 Background, 8 Exclude"
+Focused A3B Audit (Combined DB),A3B_Final_Reconciliation_Audit.xlsx,752,752 records,"233 shared DOI matches, 235 exact-title matches, 226 both"
+"Google Scholar (1 string, pages 1-20)",A3B_Final_Reconciliation_Audit.xlsx :: Google_Scholar_Page_Audit,200 visible records,200 assessed,"Final audit: 128 Include, 66 Background, 6 Exclude (earlier Consolidated sheet: 126/68/6)"
+Total Provisional Audit,PubMed + Scopus + Google Scholar,952 observations,952,"417 Include, 339 Background, 196 Exclude (narrative review provisional audit; not PRISMA systematic review)"

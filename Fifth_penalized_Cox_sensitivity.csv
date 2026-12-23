@@ -1,0 +1,6 @@
+Subtype,Endpoint,N,Events_total,Events_high,Events_low,Conventional_MLE_HR,Firth_HR,Firth_95_Profile_PL_CI_low,Firth_95_Profile_PL_CI_high,Firth_penalized_LRT_chi2,Firth_penalized_LRT_P,Note
+POLE,PFI,14,1,1,0,Non-estimable (monotone),1.80,0.10,262.66,0.141,0.7068,Sparse data; extreme imprecision
+MSI,OS,35,5,5,0,Non-estimable (monotone),14.63,1.61,1934.79,6.184,0.0129,Resolves monotone likelihood; extreme sparse-data imprecision
+MSI,PFI,35,8,7,1,9.31 (Wald 1.12-77.51),6.68,1.41,64.66,5.966,0.0146,Matches conventional MLE=9.31 prior to penalization
+CN-low,OS,24,2,0,2,Non-estimable (monotone),0.31,0.00,3.80,0.734,0.3916,Only 2 events; hypothesis-generating only
+CN-low,PFI,24,2,0,2,Non-estimable (monotone),0.31,0.00,3.86,0.715,0.3977,Only 2 events; hypothesis-generating only

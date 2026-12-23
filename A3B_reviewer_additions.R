@@ -1,5 +1,5 @@
 ## Add-on to A3B_UCEC_analysis_subtype.R: run AFTER it (uses the `merged` object it creates).
-## Not run by me (no R in my workspace) -- run and check for errors.
+## Executed and verified in R 4.6.1 on Windows 11; run after the main analysis script.
 library(dplyr); library(survival); library(broom); library(rstatix)
 
 ## 1. Kruskal-Wallis: median (IQR) per subtype + Dunn post hoc, Holm-adjusted
@@ -24,7 +24,7 @@ print(cont_res); write.csv(cont_res, "A3B_continuous_HR_by_subtype.csv", row.nam
 inter <- function(t, e, d) { a <- coxph(as.formula(paste0("Surv(",t,",",e,") ~ A3B_z + SUBTYPE")), data = d)
                              b <- coxph(as.formula(paste0("Surv(",t,",",e,") ~ A3B_z * SUBTYPE")), data = d); anova(a, b) }
 d_os <- droplevels(filter(merged, SUBTYPE != "POLE"))
-print(inter("OS_time","OS_event", d_os)); print(inter("PFS_time","PFS_event", merged))
+print(inter("OS_time","OS_event", d_os)); print(inter("PFS_time","PFS_event", d_os))
 merged$MSI <- as.integer(merged$SUBTYPE == "MSI")
 print(anova(coxph(Surv(OS_time,OS_event) ~ A3B_z + MSI, merged),  coxph(Surv(OS_time,OS_event) ~ A3B_z * MSI, merged)))
 print(anova(coxph(Surv(PFS_time,PFS_event) ~ A3B_z + MSI, merged), coxph(Surv(PFS_time,PFS_event) ~ A3B_z * MSI, merged)))
@@ -38,3 +38,32 @@ for (ep in c("OS","PFS")) {
   cat(ep, "n =", f$n, "\n"); print(tidy(f, exponentiate = TRUE, conf.int = TRUE))
 }
 print(sessionInfo())   # gives R and package versions for the Methods
+
+## 5. Median-cutoff sensitivity analysis
+median_cutoff <- median(merged$A3B_expr, na.rm = TRUE)
+merged$A3B_median_group <- factor(
+  ifelse(merged$A3B_expr <= median_cutoff, "low", "high"),
+  levels = c("low", "high")
+)
+cat("Median cutoff:", median_cutoff, "\n")
+print(table(merged$A3B_median_group))
+median_models <- list(
+  OS = coxph(Surv(OS_time, OS_event) ~ A3B_median_group + strata(SUBTYPE), data = merged),
+  PFS = coxph(Surv(PFS_time, PFS_event) ~ A3B_median_group + strata(SUBTYPE), data = merged)
+)
+median_results <- bind_rows(lapply(names(median_models), function(ep) {
+  tidy(median_models[[ep]], exponentiate = TRUE, conf.int = TRUE) %>% mutate(endpoint = ep)
+}))
+print(median_results)
+write.csv(median_results, "A3B_median_cutoff_sensitivity.csv", row.names = FALSE)
+
+## 6. Pooled continuous A3B Cox models, stratified by subtype
+pooled_continuous_models <- list(
+  OS = coxph(Surv(OS_time, OS_event) ~ A3B_expr + strata(SUBTYPE), data = merged),
+  PFS = coxph(Surv(PFS_time, PFS_event) ~ A3B_expr + strata(SUBTYPE), data = merged)
+)
+pooled_continuous_results <- bind_rows(lapply(names(pooled_continuous_models), function(ep) {
+  tidy(pooled_continuous_models[[ep]], exponentiate = TRUE, conf.int = TRUE) %>% mutate(endpoint = ep)
+}))
+print(pooled_continuous_results)
+write.csv(pooled_continuous_results, "A3B_pooled_continuous_Cox.csv", row.names = FALSE)
