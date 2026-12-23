@@ -40,8 +40,7 @@ All 175 historical primary-tumour samples were retained in the revised expressio
 
 Of the 176 primary tumours in the complete Xena dataset, 146 matched the cBioPortal clinical dataset, whereas 30 could not be matched using the retained identifiers. Six matched records lacked molecular subtype annotations. The final cohort comprised 140 patients eligible for expression, molecular-subtype and TMB analyses: POLE (n = 14), MSI (n = 36), CN-low (n = 24) and CN-high (n = 66).
 
-Overall survival (OS) and progression-free interval (PFI) analyses included 139 patients because one patient lacked the required follow-up time. Zero-time observations were retained. The analysis used one sample per patient.
-
+Overall survival (OS) and progression-free survival (PFS) analyses included 139 patients because one patient lacked the required follow-up time. Zero-time observations were retained. The analysis used one sample per patient.
 ### Expression-value comparison
 
 APOBEC3B expression values were compared across the historical workbook, archived Xena matrix and live Xena data source using matching TCGA sample identifiers. All 189 historical workbook sample identifiers were present in the archived Xena matrix. However, 175 of 189 values matched after rounding the archived matrix values to three decimal places, whereas 14 differed at this precision. Of these 14 values, nine had absolute differences greater than 0.00051, and the maximum absolute difference was 0.0047.
