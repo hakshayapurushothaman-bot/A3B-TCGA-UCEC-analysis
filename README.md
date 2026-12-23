@@ -24,7 +24,7 @@ APOBEC3B mRNA expression was obtained from the UCSC Xena TCGA Hub. The archived 
 - Processing: UCSC Xena TCGAscript, dated 13 October 2017
 - Dataset metadata: 20,531 gene identifiers across 201 samples.
 
-The Xena metadata describes a default visualisation procedure in which gene values may be centred by subtracting the gene mean. This is a browser visualisation transformation and should be distinguished from the original downloaded expression matrix.
+The Xena metadata describes a default visualisation procedure in which gene values may be centred by subtracting the gene mean. This browser visualisation transformation should be distinguished from the original downloaded expression matrix.
 
 The original workbook worksheet name, `protein exp`, has been retained for traceability; however, its contents represent APOBEC3B mRNA expression, not protein expression.
 
@@ -55,9 +55,9 @@ The analysis used one sample per patient.
 
 The APOBEC3B expression values in the retained workbook were compared with the corresponding values in the archived Xena expression matrix using matching sample barcodes.
 
-All 189 workbook sample identifiers were present in the archived matrix. However, the numerical comparison did not demonstrate exact reproduction of all workbook values from this archived matrix. A total of 175 of 189 values matched after rounding the Xena values to three decimal places; nine values differed by more than 0.0005. The maximum absolute difference was 0.0047.
+All 189 workbook sample identifiers were present in the archived matrix. However, the numerical comparison did not demonstrate exact reproduction of all workbook values from this archived matrix. A total of 175 of 189 values matched after rounding the Xena values to three decimal places, whereas 14 values did not match at this precision. Of these 14 values, nine had absolute differences greater than 0.00051. The maximum absolute difference was 0.0047.
 
-The workbook values are stored as numeric values with three-decimal precision, whereas the archived Xena matrix retains greater numerical precision. The small discrepancies could not be conclusively explained from the retained files. Therefore, the archived Xena matrix is documented as the provenance reference for comparison, but exact numerical derivation of every workbook value from this particular archived matrix is not claimed.
+The workbook values are stored as numeric values with three-decimal precision, whereas the archived Xena matrix retains greater numerical precision. These small discrepancies could not be conclusively explained from the retained files. Therefore, the archived Xena matrix is documented as the provenance reference for comparison, but exact numerical derivation of every workbook value from this particular archived matrix is not claimed.
 
 ### Reproducibility and file integrity
 
@@ -67,6 +67,6 @@ The original analysis snapshot is identified by commit SHA:
 
 `324d822792dacda6f5af3ebccee544b6c286c9c2`
 
-The SHA-256 checksums for the clinical workbook, data dictionary and archived Xena source files are recorded in `CHECKSUMS.sha256`. The Xena source matrix and metadata were independently downloaded and their checksums calculated to support source-file identification and integrity verification.
+The SHA-256 checksums for the clinical workbook, data dictionary and archived Xena source files are recorded in `CHECKSUMS.sha256`. The Xena source matrix and metadata were independently downloaded, and their checksums were calculated to support source-file identification and integrity verification.
 
 The original cBioPortal export query settings and original Xena export/filter settings were not retained and cannot be reconstructed from the archived workbook. These limitations are explicitly acknowledged rather than inferred.
