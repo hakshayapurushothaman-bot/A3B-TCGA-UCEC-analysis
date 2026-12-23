@@ -2,7 +2,7 @@
 
 ### Clinical data
 
-Clinical characteristics, molecular subtype annotations, tumour mutational burden (TMB) and survival variables were obtained from the TCGA Uterine Corpus Endometrial Carcinoma PanCancer Atlas study in cBioPortal (study ID: `ucec_tcga_pan_atlas_2018`). The clinical workbook contained 500 patient records and was downloaded on 15 September 2026.
+Clinical characteristics, molecular subtype annotations, tumour mutational burden (TMB) and survival variables were obtained from the TCGA Uterine Corpus Endometrial Carcinoma PanCancer Atlas study in cBioPortal (study ID: `ucec_tcga_pan_can_atlas_2018`). The clinical workbook contained 500 patient records and was downloaded on 15 September 2026.
 
 cBioPortal is a dynamically maintained resource; therefore, the study is identified by its study ID and download date rather than being described as a version-fixed resource.
 
