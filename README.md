@@ -52,15 +52,19 @@ These comparisons distinguish the archived matrix discrepancies from the live-so
 
 ### Reproducibility and file integrity
 
-The public repository includes the original analysis workbook, analysis scripts, data dictionary and SHA-256 checksum manifest (`CHECKSUMS.sha256`). The data dictionary describes the variables retained in both workbook sheets.
+The public repository includes the original analysis workbook, analysis scripts, data dictionary, archived Xena expression matrix, archived Xena metadata and SHA-256 checksum manifest (`CHECKSUMS.sha256`). The data dictionary describes the variables retained in both workbook sheets.
 
 The original analysis snapshot is identified by commit SHA:
 
 `324d822792dacda6f5af3ebccee544b6c286c9c2`
 
-The updated provenance documentation and checksum records are identified by the subsequent repository commit:
+The provenance documentation and checksum records were updated in commit:
 
 `3a36f5601d104ab9d4339dfc1e7de7dcdd570cc1`
+
+The archived Xena expression matrix and metadata were subsequently added in commit:
+
+`22203a32a506f4f4ecfd306bc36fcefc999ad1dc`
 
 SHA-256 checksums for the clinical workbook, data dictionary and archived Xena source files are recorded in `CHECKSUMS.sha256`. The recorded checksums include:
 
